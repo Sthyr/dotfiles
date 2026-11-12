@@ -111,6 +111,14 @@
 (use-package magit
   :ensure t)
 
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+(use-package eglot
+  :hook ((python-mode python-ts-mode) . eglot-ensure)
+  :config (add-to-list 'eglot-server-programs
+		       '((python-mode python-ts-mode) . ("rass" "python")))
+  )
+
 (use-package tempel
   :ensure t
   ;; By default, tempel looks at the file "templates" in
@@ -204,17 +212,3 @@
 	  "* %?"
 :empty-lines 0)
     ))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(auctex buffer-guardian corfu ef-themes magit marginalia orderless
-	    pdf-tools tempel vertico)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
