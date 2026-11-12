@@ -9,6 +9,13 @@ I don't fully understand what it does
 #+BEGIN_SRC emacs-lisp
 ;;; ...  -*- lexical-binding: t -*-
 #+END_SRC
+** Add programns in .local/bin
+#+BEGIN_SRC emacs-lisp
+(let ((bin (expand-file-name "~/.local/bin")))
+  (unless (member bin exec-path)
+    (add-to-list 'exec-path bin)
+    (setenv "PATH" (concat bin path-separator (getenv "PATH")))))
+#+END_SRC
 ** Add packages
 
 #+BEGIN_SRC emacs-lisp

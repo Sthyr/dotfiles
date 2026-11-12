@@ -1,5 +1,10 @@
 ;;; ...  -*- lexical-binding: t -*-
 
+(let ((bin (expand-file-name "~/.local/bin")))
+  (unless (member bin exec-path)
+    (add-to-list 'exec-path bin)
+    (setenv "PATH" (concat bin path-separator (getenv "PATH")))))
+
 (with-eval-after-load 'package
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 
