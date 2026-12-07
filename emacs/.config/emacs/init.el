@@ -111,6 +111,39 @@
 (use-package magit
   :ensure t)
 
+(use-package rainbow-delimiters        ; color per paren depth
+  :ensure t
+  :hook (emacs-lisp-mode . rainbow-delimiters-mode))
+
+(use-package helpful                   ; richer C-h f / C-h v
+  :ensure t
+  :bind (([remap describe-function] . helpful-callable)
+         ([remap describe-variable] . helpful-variable)
+         ([remap describe-key]      . helpful-key)))
+
+(use-package macrostep                 ; expand macros inline, e.g. use-package
+  :ensure t
+  :bind (:map emacs-lisp-mode-map ("C-c e" . macrostep-expand)))
+
+(use-package flymake
+    :hook (emacs-lisp-mode . sthyr/elips-flymake-maybe)
+    :bind (:map flymake-mode-map
+  	      ("M-n" . flymake-goto-next-error)
+  	      ("M-p" . flymake-goto-prev-error)
+  	      ("C-c !" . flymake-show-buffer-diagnostics))
+    :config
+    (defun sthyr/elisp-flymake-maybe ()
+      "Enable Flymake only in buffers visiting a file.
+Skips *scratch* and Org src edit buffers (C-c '), where
+checkdoc and the byte-compiler only produce noise."
+      (when buffer-file-name
+        (flymake-mode 1))))
+
+(use-package elisp-autofmt
+  :ensure t
+  :commands (elisp-autofmt-mode elisp-autofmt-buffer)
+  :hook (emacs-lisp-mode . elisp-autofmt-mode))
+
 (use-package tempel
   :ensure t
   ;; By default, tempel looks at the file "templates" in
@@ -210,8 +243,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(auctex buffer-guardian corfu ef-themes magit marginalia orderless
-	    pdf-tools tempel vertico)))
+   '(auctex buffer-guardian corfu ef-themes elisp-autofmt helpful
+	    macrostep magit marginalia orderless pdf-tools
+	    rainbow-delimiters tempel vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
