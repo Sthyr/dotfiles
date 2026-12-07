@@ -25,7 +25,7 @@ I don't fully understand what it does
 #+END_SRC
 ** Avoid uploading custom.el
 #+BEGIN_SRC emacs-lisp
-init.org (setq custom-file (locate-user-emacs-file "custom.el"))
+(setq custom-file (locate-user-emacs-file "custom.el"))
 #+END_SRC
 ** Nice things to have
 *** Right click menu
