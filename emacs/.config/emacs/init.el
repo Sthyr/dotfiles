@@ -169,7 +169,7 @@ checkdoc and the byte-compiler only produce noise."
   ;; tempel-path variable:z
   ;; :custom
   ;; (tempel-path (concat user-emacs-directory "custom_template_file"))
-  :bind (("M-´" . tempel-insert)
+  :bind (("M-'" . tempel-insert)
          ("M-+" . tempel-complete)
          :map tempel-map
          ("C-c RET" . tempel-done)
