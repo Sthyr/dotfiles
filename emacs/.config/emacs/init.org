@@ -9,6 +9,13 @@ I don't fully understand what it does
 #+BEGIN_SRC emacs-lisp
 ;;; ...  -*- lexical-binding: t -*-
 #+END_SRC
+** Add programns in .local/bin
+#+BEGIN_SRC emacs-lisp
+(let ((bin (expand-file-name "~/.local/bin")))
+  (unless (member bin exec-path)
+    (add-to-list 'exec-path bin)
+    (setenv "PATH" (concat bin path-separator (getenv "PATH")))))
+#+END_SRC
 ** Add packages
 
 #+BEGIN_SRC emacs-lisp
@@ -176,6 +183,10 @@ This is one of the most useful packages. If I want to find a file I run C-x C-f,
     :ensure t)
 #+END_SRC
 * Code
+** Line numbers
+#+BEGIN_SRC emacs-lisp
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+#+END_SRC
 ** Emacs Lisp
 *** Nice to have
 #+BEGIN_SRC emacs-lisp
@@ -195,19 +206,19 @@ This is one of the most useful packages. If I want to find a file I run C-x C-f,
 #+END_SRC
 *** Linter
 #+BEGIN_SRC emacs-lisp
-  (use-package flymake
-    :hook (emacs-lisp-mode . sthyr/elips-flymake-maybe)
-    :bind (:map flymake-mode-map
-  	      ("M-n" . flymake-goto-next-error)
-  	      ("M-p" . flymake-goto-prev-error)
-  	      ("C-c !" . flymake-show-buffer-diagnostics))
-    :config
-    (defun sthyr/elisp-flymake-maybe ()
-      "Enable Flymake only in buffers visiting a file.
+(use-package flymake
+  :hook (emacs-lisp-mode . sthyr/elisp-flymake-maybe)
+  :bind (:map flymake-mode-map
+         ("M-n" . flymake-goto-next-error)
+         ("M-p" . flymake-goto-prev-error)
+         ("C-c !" . flymake-show-buffer-diagnostics))
+  :config
+  (defun sthyr/elisp-flymake-maybe ()
+    "Enable Flymake only in buffers visiting a file.
 Skips *scratch* and Org src edit buffers (C-c '), where
 checkdoc and the byte-compiler only produce noise."
-      (when buffer-file-name
-        (flymake-mode 1))))
+    (when buffer-file-name
+      (flymake-mode 1))))
 #+END_SRC
 *** Formatter
 #+BEGIN_SRC emacs-lisp
@@ -216,6 +227,16 @@ checkdoc and the byte-compiler only produce noise."
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode))
 #+END_SRC
+** Python
+ty provides completion, types and navigation; ruff provides linting,
+formatting and import sorting. rass runs both servers for Eglot.
+#+BEGIN_SRC emacs-lisp
+  (use-package eglot
+    :hook ((python-mode python-ts-mode) . eglot-ensure)
+    :config (add-to-list 'eglot-server-programs
+                         '((python-mode python-ts-mode) . ("rass" "python"))))
+#+END_SRC
+
 ** Templates
 #+BEGIN_SRC emacs-lisp
 (use-package tempel

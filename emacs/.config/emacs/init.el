@@ -1,5 +1,10 @@
 ;;; ...  -*- lexical-binding: t -*-
 
+(let ((bin (expand-file-name "~/.local/bin")))
+  (unless (member bin exec-path)
+    (add-to-list 'exec-path bin)
+    (setenv "PATH" (concat bin path-separator (getenv "PATH")))))
+
 (with-eval-after-load 'package
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 
@@ -111,6 +116,8 @@
 (use-package magit
   :ensure t)
 
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
 (use-package rainbow-delimiters        ; color per paren depth
   :ensure t
   :hook (emacs-lisp-mode . rainbow-delimiters-mode))
@@ -126,23 +133,28 @@
   :bind (:map emacs-lisp-mode-map ("C-c e" . macrostep-expand)))
 
 (use-package flymake
-    :hook (emacs-lisp-mode . sthyr/elips-flymake-maybe)
-    :bind (:map flymake-mode-map
-  	      ("M-n" . flymake-goto-next-error)
-  	      ("M-p" . flymake-goto-prev-error)
-  	      ("C-c !" . flymake-show-buffer-diagnostics))
-    :config
-    (defun sthyr/elisp-flymake-maybe ()
-      "Enable Flymake only in buffers visiting a file.
+  :hook (emacs-lisp-mode . sthyr/elisp-flymake-maybe)
+  :bind (:map flymake-mode-map
+         ("M-n" . flymake-goto-next-error)
+         ("M-p" . flymake-goto-prev-error)
+         ("C-c !" . flymake-show-buffer-diagnostics))
+  :config
+  (defun sthyr/elisp-flymake-maybe ()
+    "Enable Flymake only in buffers visiting a file.
 Skips *scratch* and Org src edit buffers (C-c '), where
 checkdoc and the byte-compiler only produce noise."
-      (when buffer-file-name
-        (flymake-mode 1))))
+    (when buffer-file-name
+      (flymake-mode 1))))
 
 (use-package elisp-autofmt
   :ensure t
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode))
+
+(use-package eglot
+  :hook ((python-mode python-ts-mode) . eglot-ensure)
+  :config (add-to-list 'eglot-server-programs
+                       '((python-mode python-ts-mode) . ("rass" "python"))))
 
 (use-package tempel
   :ensure t
@@ -237,18 +249,3 @@ checkdoc and the byte-compiler only produce noise."
 	  "* %?"
 :empty-lines 0)
     ))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(auctex buffer-guardian corfu ef-themes elisp-autofmt helpful
-	    macrostep magit marginalia orderless pdf-tools
-	    rainbow-delimiters tempel vertico)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
