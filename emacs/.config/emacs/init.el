@@ -8,6 +8,8 @@
 (with-eval-after-load 'package
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 
+init.org (setq custom-file (locate-user-emacs-file "custom.el"))
+
 (when (display-graphic-p)
   (context-menu-mode))
 

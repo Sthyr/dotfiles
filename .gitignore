@@ -20,6 +20,7 @@ bookmarks
 *cache
 history
 projectile*
+custom.el
 
 # Org-mode
 .org-id-locations

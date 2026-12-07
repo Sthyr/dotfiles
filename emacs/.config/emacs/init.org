@@ -23,7 +23,10 @@ I don't fully understand what it does
 (with-eval-after-load 'package
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 #+END_SRC
-
+** Avoid uploading custom.el
+#+BEGIN_SRC emacs-lisp
+init.org (setq custom-file (locate-user-emacs-file "custom.el"))
+#+END_SRC
 ** Nice things to have
 *** Right click menu
 By default nothing happens when I click right click on a buffer, with this setting now a popup menu is opened.
