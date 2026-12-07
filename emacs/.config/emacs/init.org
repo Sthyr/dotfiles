@@ -2,6 +2,7 @@
 #+AUTHOR: Sthyr
 #+DESCRIPTION: My personal emacs config.
 #+PROPERTY: header-args :tangle init.el :mkdirp yes
+#+auto_tangle: t
 
 * Setup
 ** Add lexical binding
@@ -44,6 +45,12 @@ By default nothing happens when I click right click on a buffer, with this setti
 *** Tabs
 #+BEGIN_SRC emacs-lisp
 (tab-bar-mode 1)
+#+END_SRC
+*** Auto tangle
+#+BEGIN_SRC emacs-lisp
+(use-package org-auto-tangle
+  :ensure t
+  :hook (org-mode . org-auto-tangle-mode))
 #+END_SRC
 * Fundamental
 ** Font

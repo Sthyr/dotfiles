@@ -21,6 +21,10 @@
 
 (tab-bar-mode 1)
 
+(use-package org-auto-tangle
+  :ensure t
+  :hook (org-mode . org-auto-tangle-mode))
+
 (set-face-attribute 'default nil
 		    :family "Iosevka"
 		    ;; Height = point size * 10
